@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPulse - Real-Time Stock Market Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <div class="logo">
+                        <span class="logo-icon">📈</span>
+                        <h1>MarketPulse</h1>
+                    </div>
+                    <div class="market-status" id="marketStatus">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Market Closed</span>
+                    </div>
+                </div>
+                <div class="nav-center">
+                    <div class="search-bar">
+                        <input type="text" id="stockSearch" placeholder="Search stocks (e.g., AAPL, TSLA)...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="themeToggle" title="Toggle Theme">🌙</button>
+                    <button class="btn-icon" id="refreshBtn" title="Refresh">🔄</button>
+                    <div class="user-profile">👤</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Gainers & Losers -->
+        <section class="gainers-losers">
+            <div class="gl-section">
+                <h2 class="section-title">🚀 Top Gainers</h2>
+                <div class="gl-list" id="topGainers">
+                    <div class="loading-skeleton"></div>
+                </div>
+            </div>
+            <div class="gl-section">
+                <h2 class="section-title">📉 Top Losers</h2>
+                <div class="gl-list" id="topLosers">
+                    <div class="loading-skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stock Table -->
+        <section class="stock-table-section">
+            <div class="table-header">
+                <h2 class="section-title">📊 Live Stock Data</h2>
+                <div class="table-controls">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="symbol">Symbol</option>
+                        <option value="price">Price</option>
+                        <option value="change">Change %</option>
+                        <option value="volume">Volume</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="stock-table" id="stockTable">
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Company</th>
+                            <th>Price</th>
+                            <th>Change %</th>
+                            <th>Market Cap</th>
+                            <th>Volume</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody">
+                        <!-- Stock rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Real-Time Analytics -->
+        <section class="analytics-section">
+            <div class="analytics-card">
+                <h2 class="section-title">📊 Market Volume Analytics</h2>
+                <canvas id="volumeChart" style="height: 200px;"></canvas>
+            </div>
+            <div class="analytics-card">
+                <h2 class="section-title">📈 Price Distribution</h2>
+                <canvas id="distributionChart" style="height: 200px;"></canvas>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Loading market data...</p>
+        </div>
+
+        <!-- Stock Detail Modal -->
+        <div class="modal" id="stockModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <h2 id="modalStockName">-</h2>
+                        <span id="modalStockSymbol" class="modal-symbol">-</span>
+                    </div>
+                    <button class="modal-close" id="modalClose">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-price-section">
+                        <div class="modal-price" id="modalPrice">$0.00</div>
+                        <div class="modal-change" id="modalChange">
+                            <span>-</span>
+                        </div>
+                    </div>
+                    <div class="modal-chart">
+                        <canvas id="stockChart"></canvas>
+                    </div>
+                    <div class="modal-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Open</span>
+                            <span class="stat-value" id="modalOpen">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">High</span>
+                            <span class="stat-value" id="modalHigh">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Low</span>
+                            <span class="stat-value" id="modalLow">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Close</span>
+                            <span class="stat-value" id="modalClose">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Volume</span>
+                            <span class="stat-value" id="modalVolume">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Market Cap</span>
+                            <span class="stat-value" id="modalMarketCap">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚡ Real-time stock data | Updates every 5 seconds | Last update: <span id="lastUpdate">-</span></p>
+            <p>&copy; 2024 MarketPulse. Professional Trading Platform.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
